@@ -1,15 +1,41 @@
+/**
+ * Lista em memória que armazena os produtos cadastrados.
+ * @type {Array<Object>}
+ */
 let produtos = [];
 
 module.exports = {
+    /**
+     * Retorna todos os produtos cadastrados.
+     * @returns {Array<Object>} Lista de produtos
+     */
     listar: () => produtos,
 
+    /**
+     * Cria um novo produto e adiciona à lista.
+     * O ID é gerado automaticamente com base no timestamp atual.
+     * @param {Object} produto - Dados do produto a ser criado
+     * @returns {void}
+     */
     criar: (produto) => {
         produto.id = Date.now().toString();
         produtos.push(produto);
     },
 
+    /**
+     * Busca um produto pelo ID.
+     * @param {string} id - ID do produto
+     * @returns {Object|undefined} Produto encontrado ou undefined se não existir
+     */
     buscarPorId: (id) => produtos.find(p => p.id === id),
 
+    /**
+     * Atualiza os dados de um produto existente.
+     * Se o produto não for encontrado, nenhuma alteração é feita.
+     * @param {string} id - ID do produto a ser atualizado
+     * @param {Object} novoProduto - Novos dados do produto
+     * @returns {void}
+     */
     atualizar: (id, novoProduto) => {
         const index = produtos.findIndex(p => p.id === id);
         if (index !== -1) {
@@ -17,35 +43,12 @@ module.exports = {
         }
     },
 
+    /**
+     * Remove um produto da lista pelo ID.
+     * @param {string} id - ID do produto a ser excluído
+     * @returns {void}
+     */
     excluir: (id) => {
         produtos = produtos.filter(p => p.id !== id);
     }
 };
-
-/*Este arquivo representa o "Model" da aplicação no padrão MVC.
-Ele é responsável por armazenar e manipular os dados dos produtos.
-
-- A variável "produtos" é um array em memória que funciona como um banco de dados simples.
-  Os dados não são permanentes e são apagados quando o servidor reinicia.
-
-- module.exports exporta um conjunto de funções que permitem realizar operações CRUD:
-
-  • listar():
-    Retorna todos os produtos cadastrados no array.
-
-  • criar(produto):
-    Adiciona um novo produto ao array.
-    Um ID único é gerado automaticamente usando a data atual.
-
-  • buscarPorId(id):
-    Procura e retorna um produto específico com base no ID.
-
-  • atualizar(id, novoProduto):
-    Encontra um produto pelo ID e substitui seus dados pelos novos valores informados.
-
-  • excluir(id):
-    Remove um produto do array com base no ID.
-
-Essas funções são utilizadas pelo Controller para controlar o fluxo da aplicação,
-mantendo a separação de responsabilidades do padrão MVC.
-*/
