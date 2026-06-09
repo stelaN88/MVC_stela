@@ -53,3 +53,5 @@ Acesse a aplicação em: [http://localhost:3000]
 - Listagem de produtos
 - Criação e edição de produtos
 - Páginas institucionais (sobre e contato)
+
+Stela Maruani Natus,2026
